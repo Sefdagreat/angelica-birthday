@@ -27,7 +27,8 @@ h1,h2,.display{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:
 .count b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--red);font-variant-numeric:tabular-nums}
 .count span{font-size:.85rem}
 .btn{font:700 1.05rem 'Fraunces',serif;background:var(--red);color:#fff;border:0;border-radius:999px;padding:.9rem 2rem;cursor:pointer;box-shadow:0 8px 18px rgba(181,16,44,.35)}
-.btn:focus-visible,#mus:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.ghost{margin-top:1.1rem;font:600 .95rem 'Fraunces',serif;color:var(--red);background:transparent;border:2px solid var(--hot);border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+.ghost:focus-visible,.btn:focus-visible,#mus:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 #openBtn{animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 
@@ -50,8 +51,13 @@ figcaption{font:italic 500 .95rem 'Fraunces',serif;text-align:center;margin-top:
 .duo figure{width:100%;margin:1rem 0}
 h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--red);text-align:center;margin:3rem 0 .4rem}
 .lead{text-align:center;font-style:italic;margin-bottom:1.2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
-.grid figure{width:100%;margin:.4rem 0}
+.poke{background:none;padding:0;box-shadow:none;width:min(320px,86%);transform:rotate(-1deg)}
+.poke img{border-radius:20px;box-shadow:0 14px 30px rgba(74,11,29,.3)}
+.strips{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:start;margin-top:.6rem}
+.strip{background:#fff;padding:.5rem .5rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;box-shadow:0 8px 20px rgba(74,11,29,.18);transform:rotate(var(--r))}
+.strip video{width:100%;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start;margin-top:1rem}
+.grid figure{width:100%;margin:.4rem 0;padding-bottom:.6rem}
 .plans{background:var(--wine);color:#ffe3ea;border-radius:22px;padding:clamp(1.4rem,5vw,2.6rem);margin-top:3rem}
 .plans h2{color:#fff;margin-top:0}
 .tl{list-style:none;padding:0;margin:1.6rem 0;border-left:3px solid var(--pink)}
@@ -86,6 +92,7 @@ h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--red);text-align:center;margin:
   <h1>For Angelica</h1>
   <p class="sub" id="lockMsg">Something special is waiting for you. It opens when your birthday begins.</p>
   <button class="btn" id="openBtn" hidden>Open your letter 🦋</button>
+  <button class="ghost" id="lockMus">♪ Play music while you wait</button>
 </section>
 
 <main id="card" hidden>
@@ -157,12 +164,29 @@ h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--red);text-align:center;margin:
     <figure><img src="assets/gwen.jpg" alt="Angelica with a Spider-Gwen wallpaper" loading="lazy"><figcaption>Spider-Gwen</figcaption></figure>
     <figure><img src="assets/spiderman.jpg" alt="Jay with a Spider-Man wallpaper" loading="lazy"><figcaption>Spider-Man</figcaption></figure>
   </div>
+  <figure class="poke"><img src="assets/pokecard.jpg" alt="Photobooth Pokémon-style card: Main Character, HP 300" loading="lazy"></figure>
+  <div class="strips">
+    <div class="strip" style="--r:-1.6deg">
+      <video src="assets/v3.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v5.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="strip" style="--r:1.4deg">
+      <video src="assets/v1.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v2.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v4.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v6.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="strip" style="--r:1.2deg">
+      <video src="assets/v9.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v11.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="strip" style="--r:-1.3deg">
+      <video src="assets/v7.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v8.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/v10.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
   <div class="grid">
-    <figure><video src="assets/v1.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
-    <figure><video src="assets/v2.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
-    <figure><video src="assets/v3.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
-    <figure><video src="assets/v4.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
-    <figure><video src="assets/v5.mp4" autoplay muted loop playsinline preload="metadata"></video></figure>
     <figure><img src="assets/c1.jpg" alt="Photobooth heart hands" loading="lazy"></figure>
     <figure><img src="assets/c2.jpg" alt="Photobooth cheek poke" loading="lazy"></figure>
     <figure><img src="assets/c3.jpg" alt="Photobooth wink and peace sign" loading="lazy"></figure>
@@ -219,13 +243,18 @@ h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--red);text-align:center;margin:
     if(opened)return;opened=true;
     $('lock').hidden=true;$('card').hidden=false;mus.hidden=false;
     window.scrollTo(0,0);
-    song.play().catch(function(){mus.textContent='\u25B6';mus.setAttribute('aria-label','Play music')});
+    if(song.paused)song.play().catch(function(){});sync();
     butterflies();
   });
-  mus.addEventListener('click',function(){
-    if(song.paused){song.play();mus.textContent='\u266A';mus.setAttribute('aria-label','Pause music')}
-    else{song.pause();mus.textContent='\u25B6';mus.setAttribute('aria-label','Play music')}
-  });
+  function sync(){
+    var on=!song.paused;
+    mus.textContent=on?'\u266A':'\u25B6';mus.setAttribute('aria-label',on?'Pause music':'Play music');
+    $('lockMus').textContent=on?'\u266A Pause music':'\u266A Play music while you wait';
+  }
+  function toggle(){if(song.paused)song.play().catch(function(){});else song.pause()}
+  mus.addEventListener('click',toggle);
+  $('lockMus').addEventListener('click',toggle);
+  song.addEventListener('play',sync);song.addEventListener('pause',sync);
 
   function butterflies(){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
